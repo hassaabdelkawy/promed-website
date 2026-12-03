@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Promed | UK Medical Laser Specialists</title>
+<meta name="description" content="Promed supplies, installs and supports medical lasers, laser fibres and single-use videoscopes for UK hospitals and clinics. Established 1996.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --ink:#0d1b2a; --ink-2:#3b4a5c; --muted:#6b7a8c;
+  --bg:#ffffff; --bg-soft:#f4f7f9; --line:#e3e9ee;
+  --teal:#0e9488; --teal-dark:#0b766d; --teal-soft:#e6f5f3;
+  --laser:#e5484d;
+  --radius:18px; --max:1180px;
+  --shadow:0 1px 2px rgba(13,27,42,.04),0 8px 24px rgba(13,27,42,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:Manrope,Inter,sans-serif;line-height:1.15;letter-spacing:-.02em}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+section{padding:96px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.eyebrow::before{content:"";width:18px;height:2px;background:currentColor;border-radius:2px}
+.section-head{max-width:640px;margin-bottom:48px}
+.section-head h2{font-size:clamp(1.9rem,3.4vw,2.6rem);margin:14px 0 14px}
+.section-head p{color:var(--ink-2);font-size:1.06rem}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:600;font-size:.95rem;transition:background .2s,color .2s,transform .2s,border-color .2s}
+.btn-primary{background:var(--ink);color:#fff}
+.btn-primary:hover{background:var(--teal-dark)}
+.btn-ghost{border:1.5px solid var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn svg{width:16px;height:16px;transition:transform .2s}
+.btn:hover svg{transform:translateX(3px)}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+header.scrolled{border-bottom-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:34px;height:34px;border-radius:10px;background:var(--ink);display:grid;place-items:center}
+.logo-mark svg{width:18px;height:18px}
+.logo-text b{display:block;font-family:Manrope;font-weight:800;font-size:1.25rem;letter-spacing:-.03em;line-height:1}
+.logo-text small{display:block;font-size:.68rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
+.nav-links{display:flex;gap:28px;white-space:nowrap;font-size:.93rem;font-weight:500;color:var(--ink-2)}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{display:flex;align-items:center;gap:18px;white-space:nowrap}
+.logo-text small{white-space:nowrap}
+.nav-phone{font-weight:600;font-size:.93rem}
+.nav-cta .btn{padding:10px 18px}
+.menu-btn{display:none;background:none;border:0;width:42px;height:42px;border-radius:10px;cursor:pointer}
+.menu-btn span{display:block;width:20px;height:2px;background:var(--ink);margin:4px auto;border-radius:2px;transition:transform .25s,opacity .25s}
+.menu-open .menu-btn span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu-open .menu-btn span:nth-child(2){opacity:0}
+.menu-open .menu-btn span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* Hero */
+.hero{padding:72px 0 56px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-200px -200px auto auto;width:640px;height:640px;background:radial-gradient(closest-side,rgba(14,148,136,.12),transparent);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.4rem,5.2vw,4rem);font-weight:800;margin:18px 0 22px}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero p.lead{font-size:1.15rem;color:var(--ink-2);max-width:520px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.hero-media{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/4.2;background:var(--bg-soft);box-shadow:var(--shadow)}
+.hero-media img{width:100%;height:100%;object-fit:cover}
+.hero-badge{position:absolute;left:20px;bottom:20px;right:20px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-radius:16px;padding:16px 18px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow)}
+.hero-badge .dot{width:10px;height:10px;border-radius:50%;background:var(--laser);box-shadow:0 0 0 6px rgba(229,72,77,.15);flex:none}
+.hero-badge b{font-family:Manrope;display:block;font-size:.98rem}
+.hero-badge span{font-size:.85rem;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:64px}
+.stat{background:#fff;padding:24px 26px}
+.stat b{font-family:Manrope;font-size:1.7rem;font-weight:800;letter-spacing:-.03em;display:block}
+.stat span{font-size:.9rem;color:var(--muted)}
+
+/* Partners */
+.partners{padding:40px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.partners .wrap{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.partners p{font-size:.9rem;color:var(--muted);max-width:300px}
+.partner-logos{display:flex;gap:48px;align-items:center}
+.partner-logos img{height:40px;width:auto;filter:grayscale(1);opacity:.75;transition:filter .2s,opacity .2s}
+.partner-logos a:hover img{filter:none;opacity:1}
+
+/* Products */
+.products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.product{border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;background:#fff;transition:border-color .2s,box-shadow .2s,transform .2s}
+.product:hover{border-color:transparent;box-shadow:var(--shadow);transform:translateY(-3px)}
+.product .icon{width:46px;height:46px;border-radius:12px;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center;margin-bottom:22px}
+.product .icon svg{width:22px;height:22px}
+.product h3{font-size:1.2rem;margin-bottom:8px}
+.product > p{font-size:.93rem;color:var(--ink-2);margin-bottom:18px}
+.product ul{list-style:none;font-size:.9rem;color:var(--ink-2);border-top:1px solid var(--line);padding-top:14px;margin-top:auto}
+.product li{padding:5px 0;display:flex;gap:10px}
+.product li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--teal);margin-top:.6em;flex:none}
+
+.featured-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.fp{border:1px solid var(--line);border-radius:var(--radius);padding:14px 14px 22px;background:#fff;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s,border-color .2s}
+.fp:hover{border-color:transparent;box-shadow:var(--shadow);transform:translateY(-3px)}
+.fp-img{aspect-ratio:1/1;border-radius:12px;background:var(--bg-soft);display:grid;place-items:center;overflow:hidden;margin-bottom:18px}
+.fp-img img{width:82%;height:82%;object-fit:contain;mix-blend-mode:multiply;transition:transform .4s}
+.fp:hover .fp-img img{transform:scale(1.05)}
+.fp .tag{font-size:.74rem;font-weight:600;color:var(--teal);letter-spacing:.04em;text-transform:uppercase;padding:0 6px}
+.fp h3{font-size:1.1rem;margin:6px 0 6px;padding:0 6px}
+.fp p{font-size:.88rem;color:var(--ink-2);padding:0 6px;margin-bottom:14px}
+.fp-link{margin-top:auto;padding:0 6px;font-weight:600;font-size:.9rem}
+.fp:hover .fp-link{color:var(--teal)}
+.sub-head{font-size:1.4rem;margin:72px 0 24px}
+
+/* Experience band */
+.exp{padding:0 0 96px}
+.exp-card{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center;padding:48px 52px;border-radius:28px;background:linear-gradient(120deg,var(--teal-soft),#fff 70%);border:1px solid var(--line)}
+.exp-num{font-family:Manrope;font-weight:800;font-size:clamp(4.5rem,10vw,7.5rem);line-height:.9;letter-spacing:-.06em;color:var(--teal)}
+.exp-num small{display:block;font-size:1rem;letter-spacing:.02em;color:var(--ink);margin-top:10px;font-weight:700}
+.exp-card h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:12px}
+.exp-card p{color:var(--ink-2);max-width:620px}
+
+/* Applications */
+.apps{background:var(--bg-soft)}
+.apps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.app{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:1/1.05;background:var(--ink);isolation:isolate}
+.app img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85;transition:transform .5s,opacity .3s;z-index:-1}
+.app::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(13,27,42,.85));z-index:-1}
+.app:hover img{transform:scale(1.05);opacity:1}
+.app div{position:absolute;left:20px;right:20px;bottom:18px;color:#fff}
+.app h3{font-size:1.1rem}
+.app span{font-size:.82rem;opacity:.8}
+.app.plain{background:linear-gradient(140deg,var(--teal-dark),var(--ink))}
+.app.plain::after{display:none}
+
+/* Support */
+.support-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:28px 32px}
+.feature b{font-family:Manrope;font-size:1.05rem;display:block;margin:12px 0 6px}
+.feature p{font-size:.93rem;color:var(--ink-2)}
+.feature .num{font-family:Manrope;font-weight:700;font-size:.8rem;color:var(--teal);background:var(--teal-soft);padding:4px 10px;border-radius:999px}
+.buy{margin-top:56px;background:var(--ink);color:#fff;border-radius:24px;padding:44px;display:grid;grid-template-columns:1fr 2fr;gap:40px;align-items:center}
+.buy h3{font-size:1.6rem}
+.buy h3 + p{color:#a9b6c4;margin-top:10px;font-size:.95rem}
+.buy-options{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.buy-opt{border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:18px}
+.buy-opt b{font-family:Manrope;display:block;font-size:.98rem;margin-bottom:4px}
+.buy-opt span{font-size:.84rem;color:#a9b6c4}
+
+/* Heritage */
+.heritage{background:var(--bg-soft)}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tl{background:#fff;border-radius:var(--radius);padding:30px;border:1px solid var(--line)}
+.tl .yr{font-family:Manrope;font-weight:800;font-size:2.2rem;letter-spacing:-.04em;color:var(--teal)}
+.tl b{font-family:Manrope;display:block;font-size:1.1rem;margin:6px 0 8px}
+.tl p{color:var(--ink-2);font-size:.93rem}
+
+/* Team */
+.team-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.person{border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.avatar{width:52px;height:52px;border-radius:50%;background:var(--teal-soft);color:var(--teal-dark);display:grid;place-items:center;font-family:Manrope;font-weight:800;margin-bottom:16px}
+.person b{font-family:Manrope;display:block;font-size:1rem}
+.person span{font-size:.85rem;color:var(--muted)}
+.person.lead .avatar{background:var(--ink);color:#fff}
+
+/* Contact */
+.contact{padding-top:0}
+.contact-card{display:grid;grid-template-columns:1fr 1.1fr;border-radius:28px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
+.contact-info{background:linear-gradient(150deg,var(--ink),#16324a);color:#fff;padding:52px}
+.contact-info h2{font-size:clamp(1.8rem,3vw,2.3rem);margin:14px 0 14px}
+.contact-info > p{color:#a9b6c4}
+.contact-info .eyebrow{color:#5fd3c6}
+.contact-list{list-style:none;margin-top:36px;display:grid;gap:22px}
+.contact-list li{display:flex;gap:14px}
+.contact-list .ci{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.08);display:grid;place-items:center;flex:none}
+.contact-list svg{width:18px;height:18px;color:#5fd3c6}
+.contact-list small{display:block;font-size:.78rem;color:#a9b6c4;text-transform:uppercase;letter-spacing:.08em}
+.contact-list a:hover{color:#5fd3c6}
+form{padding:52px;display:grid;grid-template-columns:1fr 1fr;gap:16px;background:#fff}
+.field{display:grid;gap:6px}
+.field.full{grid-column:1/-1}
+label{font-size:.85rem;font-weight:600}
+input,select,textarea{font:inherit;font-size:.95rem;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg-soft);color:var(--ink);transition:border-color .2s,background .2s;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);background:#fff}
+textarea{resize:vertical;min-height:120px}
+form .btn{justify-self:start;border:0;cursor:pointer}
+.form-note{grid-column:1/-1;font-size:.8rem;color:var(--muted)}
+
+/* Footer */
+footer{background:var(--ink);color:#a9b6c4;padding:64px 0 32px;margin-top:96px;font-size:.92rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+footer .logo-text b{color:#fff}
+footer .logo-mark{background:var(--teal)}
+footer h4{color:#fff;font-size:.95rem;margin-bottom:14px}
+footer ul{list-style:none;display:grid;gap:8px}
+footer a:hover{color:#fff}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:48px;padding-top:24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.84rem}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* Responsive */
+@media (max-width:1080px){
+  .products-grid,.apps-grid{grid-template-columns:repeat(2,1fr)}
+  .featured-grid{grid-template-columns:repeat(3,1fr)}
+  .team-grid{grid-template-columns:repeat(3,1fr)}
+  .buy{grid-template-columns:1fr}
+  .support-grid{grid-template-columns:1fr;gap:40px}
+}
+@media (max-width:1040px){
+  .nav-links,.nav-phone{display:none}
+  .menu-btn{display:block}
+  .menu-open .nav-links{display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;background:#fff;border-bottom:1px solid var(--line);padding:8px 24px 20px}
+  .menu-open .nav-links a{padding:14px 0;border-bottom:1px solid var(--line);font-size:1.05rem}
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .hero-media{aspect-ratio:16/11}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .timeline{grid-template-columns:1fr}
+  .featured-grid{grid-template-columns:repeat(2,1fr)}
+  .exp-card{grid-template-columns:1fr;gap:20px;padding:36px 28px}
+  .contact-card{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .buy-options{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:600px){
+  .wrap{padding:0 16px}
+  section{padding:72px 0}
+  .nav-cta .btn{display:none}
+  .products-grid,.features{grid-template-columns:1fr}
+  .featured-grid{gap:12px}
+  .fp{padding:10px 10px 16px}
+  .fp p{display:none}
+  .apps-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .team-grid{grid-template-columns:1fr 1fr}
+  .buy{padding:28px}
+  .buy-options{grid-template-columns:1fr}
+  .contact-info,form{padding:32px 22px}
+  form{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .partner-logos{gap:28px}
+  .partner-logos img{height:32px}
+}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="Promed home">
+      <span class="logo-mark"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M10 3v14M3 10h14"/></svg></span>
+      <span class="logo-text"><b>Promed</b><small>Technology for life</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#products">Products</a>
+      <a href="#applications">Applications</a>
+      <a href="#support">Service &amp; Support</a>
+      <a href="#about">About</a>
+      <a href="#team">Our team</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="nav-phone" href="tel:+441487842842">01487 842 842</a>
+      <a class="btn btn-primary" href="#contact">Get a quote</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="reveal">
+        <span class="eyebrow">30 years of UK medical laser expertise</span>
+        <h1>Laser technology for surgery, <em>supported for life.</em></h1>
+        <p class="lead">Promed supplies, installs and maintains medical lasers, fibres and single-use videoscopes for NHS and private hospitals across the UK, backed by a dedicated clinical and engineering team.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#products">Explore products <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="btn btn-ghost" href="#contact">Talk to our team</a>
+        </div>
+      </div>
+      <div class="hero-media reveal">
+        <img src="https://promedltd.com/wp-content/uploads/2024/01/Laser-LEONARDO%C2%AE-Mini-der-biolitec%C2%AE-fur-die-mobile-Anwendung-mit-Hand_Zuschnitt.jpg" alt="biolitec LEONARDO Mini portable diode laser">
+        <div class="hero-badge"><span class="dot"></span><div><b>LEONARDO® Mini</b><span>Compact diode laser for mobile use, from biolitec®</span></div></div>
+      </div>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><b>30 years</b><span>Supplying UK healthcare since 1996</span></div>
+      <div class="stat"><b>1st</b><span>UK provider of EVLA lasers &amp; training</span></div>
+      <div class="stat"><b>8</b><span>Clinical specialties served</span></div>
+      <div class="stat"><b>UK-wide</b><span>Regional sales &amp; service team</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="partners">
+  <div class="wrap">
+    <p>Specialist UK distributor for leading global medical device manufacturers.</p>
+    <div class="partner-logos">
+      <a href="https://www.biolitec.com" target="_blank" rel="noopener"><img src="https://promedltd.com/wp-content/uploads/2024/01/biolitiec-logo-186x64-1-1.png" alt="biolitec"></a>
+      <a href="https://www.scivitamedical.com" target="_blank" rel="noopener"><img src="https://promedltd.com/wp-content/uploads/2024/01/scivita-logo-186x64-1.png" alt="Scivita Medical"></a>
+    </div>
+  </div>
+</div>
+
+<section id="products">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Featured products</span>
+      <h2>Proven laser systems from world-leading manufacturers.</h2>
+      <p>Diode, thulium and holmium laser systems with the fibres, accessories and single-use endoscopy to go with them.</p>
+    </div>
+    <div class="featured-grid">
+      <a class="fp reveal" href="#contact"><div class="fp-img"><img src="https://promedltd.com/wp-content/uploads/2024/01/iLase-Front2-500x500.jpg" alt="Leonardo Dual 100W laser" loading="lazy"></div><span class="tag">biolitec® · Diode</span><h3>Leonardo Dual 100W</h3><p>High-power dual-wavelength diode laser for theatre.</p><span class="fp-link">Enquire →</span></a>
+      <a class="fp reveal" href="#contact"><div class="fp-img"><img src="https://promedltd.com/wp-content/uploads/2024/01/LEONARDO-DUAL-45-with-hand-300x300.jpg" alt="Leonardo Dual 45W laser" loading="lazy"></div><span class="tag">biolitec® · Diode</span><h3>Leonardo Dual 45W</h3><p>Versatile dual-wavelength laser for a wide range of specialties.</p><span class="fp-link">Enquire →</span></a>
+      <a class="fp reveal" href="#contact"><div class="fp-img"><img src="https://promedltd.com/wp-content/uploads/2024/01/mini-dual-300x300.jpg" alt="Leonardo Mini Dual laser" loading="lazy"></div><span class="tag">biolitec® · Diode</span><h3>Leonardo Mini Dual</h3><p>Compact, portable dual-wavelength laser for clinic and theatre.</p><span class="fp-link">Enquire →</span></a>
+      <a class="fp reveal" href="#contact"><div class="fp-img"><img src="https://promedltd.com/wp-content/uploads/2024/01/mini-500x500-1-300x300.png" alt="Leonardo Mini 1470nm 12W laser" loading="lazy"></div><span class="tag">biolitec® · 1470nm</span><h3>Leonardo Mini 12W</h3><p>Small-footprint 1470nm laser, ideal for endovenous procedures.</p><span class="fp-link">Enquire →</span></a>
+      <a class="fp reveal" href="#contact"><div class="fp-img"><img src="https://promedltd.com/wp-content/uploads/2025/11/duster-500x500-1-300x300.jpg" alt="Leonardo Duster laser" loading="lazy"></div><span class="tag">biolitec® · New</span><h3>Leonardo Duster</h3><p>The newest addition to the biolitec® Leonardo family.</p><span class="fp-link">Enquire →</span></a>
+      <a class="fp reveal" href="#contact"><div class="fp-img"><img src="https://promedltd.com/wp-content/uploads/2024/03/sphinx-revolix-htl-300x300.png" alt="Sphinx Jr and Revolix HTL lasers" loading="lazy"></div><span class="tag">LISA · Holmium &amp; Thulium</span><h3>Sphinx Jr. &amp; Revolix HTL</h3><p>Urology lasers for stone treatment and BPH.</p><span class="fp-link">Enquire →</span></a>
+      <a class="fp reveal" href="#contact"><div class="fp-img"><img src="https://promedltd.com/wp-content/uploads/2024/01/single-cysto-500x500-1-300x300.png" alt="Scivita single-use cystoscope" loading="lazy"></div><span class="tag">Scivita Medical · Single-use</span><h3>Flexible Cystoscope</h3><p>Sterile, ready-to-use scope with no reprocessing.</p><span class="fp-link">Enquire →</span></a>
+      <a class="fp reveal" href="#contact"><div class="fp-img"><img src="https://promedltd.com/wp-content/uploads/2024/01/single-uret-500x500-1-300x300.png" alt="Scivita single-use ureteroscope" loading="lazy"></div><span class="tag">Scivita Medical · Single-use</span><h3>Flexible Ureteroscope</h3><p>Single-use ureteroscope for kidney stone procedures.</p><span class="fp-link">Enquire →</span></a>
+    </div>
+    <h3 class="sub-head reveal">Browse the full range</h3>
+    <div class="products-grid">
+      <article class="product reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h4M7 14h2M15 12h2"/></svg></div>
+        <h3>Medical lasers</h3>
+        <p>biolitec® and LISA laser systems for theatre, clinic and mobile use.</p>
+        <ul><li>Leonardo Dual 45W &amp; 100W</li><li>Leonardo Mini Dual</li><li>Leonardo Mini 1470nm 12W</li><li>Leonardo Duster</li><li>Sphinx Jr. &amp; Revolix HTL</li></ul>
+      </article>
+      <article class="product reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 18c4 0 5-12 9-12s5 12 9 12"/><circle cx="21" cy="18" r="1.5" fill="currentColor"/></svg></div>
+        <h3>Laser fibres</h3>
+        <p>Single-use and reusable fibres matched to each wavelength and procedure.</p>
+        <ul><li>Diode laser fibres</li><li>Holmium laser fibres</li><li>Thulium laser fibres</li></ul>
+      </article>
+      <article class="product reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div>
+        <h3>Single-use videoscopes</h3>
+        <p>Scivita Medical flexible scopes, with no reprocessing between patients.</p>
+        <ul><li>Single-use cystoscope</li><li>Single-use ureteroscope</li><li>Processor box &amp; tablet screen</li><li>Trolley</li></ul>
+      </article>
+      <article class="product reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg></div>
+        <h3>Accessories</h3>
+        <p>Hand pieces, safety eyewear and consumables to complete your setup.</p>
+        <ul><li>Laser safety glasses</li><li>Reusable &amp; Loma hand pieces</li><li>Tumescent pump &amp; tubing</li><li>Single-use biopsy forceps &amp; stent remover</li><li>Leonardo Mini trolley</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="exp">
+  <div class="wrap">
+    <div class="exp-card reveal">
+      <div class="exp-num">30<small>years of experience</small></div>
+      <div>
+        <h2>Three decades at the forefront of medical lasers.</h2>
+        <p>Since 1996 we've helped UK hospitals adopt new minimally invasive techniques, from bringing EVLA to the UK first to today's single-use urology scopes. That experience goes into every recommendation, installation and service visit.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="apps" id="applications">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Applications</span>
+      <h2>Minimally invasive care across eight specialties.</h2>
+      <p>We help clinical teams choose the right wavelength, fibre and technique for each procedure, then train them to use it.</p>
+    </div>
+    <div class="apps-grid">
+      <a class="app reveal" href="#contact"><img src="https://promedltd.com/wp-content/uploads/elementor/thumbs/urol-r9pvl2otn8ezohte1n667ozlgb97ew552ixr6aewmw.jpg" alt="" loading="lazy"><div><h3>Urology</h3><span>Stones, BPH, tumours</span></div></a>
+      <a class="app reveal" href="#contact"><img src="https://promedltd.com/wp-content/uploads/elementor/thumbs/phleb-r9pvl3mnu2ga03s0w5kss6r21p4kml8venl8nkdigo.jpg" alt="" loading="lazy"><div><h3>Phlebology</h3><span>EVLA for varicose veins</span></div></a>
+      <a class="app reveal" href="#contact"><img src="https://promedltd.com/wp-content/uploads/elementor/thumbs/proct-r9pvl3mnu2ga03s0w5kss6r21p4kml8venl8nkdigo.jpg" alt="" loading="lazy"><div><h3>Coloproctology</h3><span>Haemorrhoids, fistulae, pilonidal sinus</span></div></a>
+      <a class="app reveal" href="#contact"><img src="https://promedltd.com/wp-content/uploads/elementor/thumbs/gyn-r9pvl3mnu2ga03s0w5kss6r21p4kml8venl8nkdigo.jpg" alt="" loading="lazy"><div><h3>Gynaecology</h3><span>Precise, minimally invasive surgery</span></div></a>
+      <a class="app reveal" href="#contact"><img src="https://promedltd.com/wp-content/uploads/elementor/thumbs/ent-r9pvl2otn8ezohte1n667ozlgb97ew552ixr6aewmw.jpg" alt="" loading="lazy"><div><h3>ENT</h3><span>Ear, nose &amp; throat surgery</span></div></a>
+      <a class="app reveal" href="#contact"><img src="https://promedltd.com/wp-content/uploads/elementor/thumbs/thoracic-r9pvl2otn8ezohte1n667ozlgb97ew552ixr6aewmw.jpg" alt="" loading="lazy"><div><h3>Thoracic &amp; Pneumology</h3><span>Lung and airway procedures</span></div></a>
+      <a class="app plain reveal" href="#contact"><div><h3>Kidney stones &amp; BPH</h3><span>Holmium and thulium laser treatment</span></div></a>
+      <a class="app plain reveal" href="#contact" style="background:linear-gradient(140deg,#c2414a,var(--ink))"><div><h3>Laser aesthetics</h3><span>Clinic-based aesthetic treatments</span></div></a>
+    </div>
+  </div>
+</section>
+
+<section id="support">
+  <div class="wrap">
+    <div class="support-grid">
+      <div class="section-head reveal" style="margin-bottom:0">
+        <span class="eyebrow">Service &amp; support</span>
+        <h2>We don't just sell the laser. We look after it.</h2>
+        <p>Our sales and engineering teams support you from the first conversation to the last day of your laser's working life.</p>
+      </div>
+      <div class="features">
+        <div class="feature reveal"><span class="num">01</span><b>Pre-sales guidance</b><p>Honest advice on the right system, wavelength and fibres for your caseload and budget.</p></div>
+        <div class="feature reveal"><span class="num">02</span><b>Training &amp; applications</b><p>Hands-on technical and clinical training for surgeons, nurses and theatre staff.</p></div>
+        <div class="feature reveal"><span class="num">03</span><b>Planned maintenance</b><p>Scheduled servicing, safety and performance checks with documented reports.</p></div>
+        <div class="feature reveal"><span class="num">04</span><b>Lifetime support</b><p>UK-based engineers and fast repairs for the life of your laser.</p></div>
+      </div>
+    </div>
+    <div class="buy reveal">
+      <div><h3>Flexible ways to buy</h3><p>Service and maintenance can be included with any option.</p></div>
+      <div class="buy-options">
+        <div class="buy-opt"><b>Direct purchase</b><span>Buy capital equipment outright</span></div>
+        <div class="buy-opt"><b>NHS Supply Chain</b><span>Order through your usual framework</span></div>
+        <div class="buy-opt"><b>Consumable or loan</b><span>Equipment placed against fibre usage</span></div>
+        <div class="buy-opt"><b>Hire</b><span>Short or long term rental</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="heritage" id="about">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">About Promed</span>
+      <h2>Bringing new laser techniques to UK patients first.</h2>
+      <p>Founded in 1996 in Cambridgeshire, Promed specialises in minimally invasive medical devices for public and private hospitals, medical centres and private practitioners.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl reveal"><span class="yr">1996</span><b>Founded in Somersham</b><p>Set up to bring specialist minimally invasive technology to UK hospitals, with a focus on long-term customer support.</p></div>
+      <div class="tl reveal"><span class="yr">EVLA</span><b>First in the UK</b><p>The first UK company to offer EndoVenous Laser Ablation equipment and training, now a standard treatment for varicose veins.</p></div>
+      <div class="tl reveal"><span class="yr">Today</span><b>Urology &amp; beyond</b><p>Thulium and holmium lasers for kidney stones and BPH, plus single-use flexible cystoscopes and ureteroscopes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Our team</span>
+      <h2>A specialist in your region.</h2>
+      <p>Get in touch with your local contact, or email <a href="mailto:sales@promedltd.com" style="color:var(--teal);font-weight:600">sales@promedltd.com</a>.</p>
+    </div>
+    <div class="team-grid">
+      <div class="person lead reveal"><div class="avatar">SV</div><b>Steve Verdin</b><span>Sales Director</span></div>
+      <div class="person reveal"><div class="avatar">JK</div><b>Jason Koronowski</b><span>London &amp; East Anglia</span></div>
+      <div class="person reveal"><div class="avatar">LB</div><b>Linda Baker</b><span>South West &amp; Wales</span></div>
+      <div class="person reveal"><div class="avatar">LC</div><b>Laura Clark</b><span>North East</span></div>
+      <div class="person reveal"><div class="avatar">JF</div><b>Jane Fearnley-Gleaves</b><span>North West &amp; Scotland</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <div class="contact-info">
+        <span class="eyebrow">Contact</span>
+        <h2>Request a quote or demo.</h2>
+        <p>Tell us what you're looking for and the right person will get back to you.</p>
+        <ul class="contact-list">
+          <li><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><div><small>Phone</small><a href="tel:+441487842842">01487 842 842</a></div></li>
+          <li><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span><div><small>Email</small><a href="mailto:sales@promedltd.com">sales@promedltd.com</a></div></li>
+          <li><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span><div><small>Address</small>15–16 West Newlands, Somersham,<br>Huntingdon, Cambs PE28 3EB</div></li>
+        </ul>
+      </div>
+      <form id="quoteForm">
+        <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" required autocomplete="name"></div>
+        <div class="field"><label for="f-org">Hospital / organisation</label><input id="f-org" name="org" autocomplete="organization"></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
+        <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="field full"><label for="f-topic">I'm interested in</label>
+          <select id="f-topic" name="topic"><option>Medical lasers</option><option>Laser fibres</option><option>Single-use videoscopes</option><option>Accessories</option><option>Service &amp; maintenance</option><option>Training</option><option>Something else</option></select></div>
+        <div class="field full"><label for="f-msg">Message</label><textarea id="f-msg" name="message" placeholder="Procedure, current equipment, timescales…"></textarea></div>
+        <button class="btn btn-primary" type="submit">Send enquiry <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+        <p class="form-note">This opens your email app with the details filled in, addressed to sales@promedltd.com.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#top" class="logo"><span class="logo-mark"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M10 3v14M3 10h14"/></svg></span><span class="logo-text"><b>Promed</b><small>Technology for life</small></span></a>
+        <p style="margin-top:18px;max-width:300px">UK medical laser distributor supplying and supporting hospitals since 1996.</p>
+      </div>
+      <div><h4>Products</h4><ul><li><a href="#products">Medical lasers</a></li><li><a href="#products">Laser fibres</a></li><li><a href="#products">Single-use videoscopes</a></li><li><a href="#products">Accessories</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#about">About Promed</a></li><li><a href="#team">Our team</a></li><li><a href="#support">Service &amp; support</a></li><li><a href="https://www.linkedin.com/company/promed-ltd" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
+      <div><h4>Get in touch</h4><ul><li><a href="tel:+441487842842">01487 842 842</a></li><li><a href="mailto:sales@promedltd.com">sales@promedltd.com</a></li><li>Somersham, Cambs PE28 3EB</li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© <span id="yr">2026</span> Promed Limited. All rights reserved.</span><span>Registered in England &amp; Wales · Company no. 03170800</span></div>
+  </div>
+</footer>
+
+<script>
+const header=document.querySelector("header");
+addEventListener("scroll",()=>header.classList.toggle("scrolled",scrollY>8),{passive:true});
+const menuBtn=document.getElementById("menuBtn");
+menuBtn.addEventListener("click",()=>{const o=header.classList.toggle("menu-open");menuBtn.setAttribute("aria-expanded",o)});
+document.querySelectorAll("#navLinks a").forEach(a=>a.addEventListener("click",()=>{header.classList.remove("menu-open");menuBtn.setAttribute("aria-expanded","false")}));
+document.getElementById("yr").textContent=new Date().getFullYear();
+const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12}):null;
+document.querySelectorAll(".reveal").forEach(el=>io?io.observe(el):el.classList.add("in"));
+document.getElementById("quoteForm").addEventListener("submit",e=>{
+  e.preventDefault();const f=new FormData(e.target);
+  const body=`Name: ${f.get("name")}\nOrganisation: ${f.get("org")}\nEmail: ${f.get("email")}\nPhone: ${f.get("phone")}\nInterested in: ${f.get("topic")}\n\n${f.get("message")}`;
+  location.href=`mailto:sales@promedltd.com?subject=${encodeURIComponent("Website enquiry: "+f.get("topic"))}&body=${encodeURIComponent(body)}`;
+});
+</script>
+</body>
+</html>
